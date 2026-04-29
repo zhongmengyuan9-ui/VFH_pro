@@ -1,0 +1,63 @@
+vfh_plus_node:
+  ros__parameters:
+    use_sim_time: true
+
+    scan_topic: "/scan"
+    odom_topic: "/odom"
+    cmd_vel_topic: "/cmd_vel"
+
+    # RViz2 2D Nav Goal 默认话题
+    goal_topic: "/goal_pose"
+
+    # 固定频率控制循环，不再依赖 scan 回调直接控制
+    control_rate_hz: 15.0
+
+    # VFH+ 扇区参数
+    sector_angle_deg: 5.0
+    view_angle_deg: 150.0
+
+    # 机器人尺寸与安全距离
+    robot_radius: 0.28
+    safety_margin: 0.18
+
+    # 雷达有效范围
+    min_range: 0.20
+    max_range: 5.0
+    inflation_max_range: 2.5
+
+    # 目标点
+    goal_tolerance: 0.25
+    goal_slowdown_dist: 1.0
+
+    # 障碍物安全距离
+    stop_distance: 0.42
+    emergency_stop_distance: 0.30
+    front_stop_angle_deg: 25.0
+
+    # 速度限制
+    max_linear_speed: 0.35
+    min_linear_speed: 0.05
+    max_angular_speed: 1.2
+
+    # 航向控制
+    heading_kp: 1.8
+    turn_in_place_angle_deg: 55.0
+
+    # 成本函数权重
+    cost_goal: 1.0
+    cost_smooth: 0.45
+    cost_current: 0.20
+    cost_clearance: 0.45
+
+    # 脱困恢复策略
+    recovery_enabled: true
+    recovery_turn_speed: 0.55
+    recovery_escape_time: 1.2
+
+    # 到达目标点后是否调整到 RViz2 目标箭头方向
+    align_to_goal_yaw: true
+    goal_yaw_tolerance_deg: 8.0
+    final_align_angular_speed: 0.45
+
+    # 没有 RViz2 目标点时不运动；收到 2D Nav Goal 后才开始 VFH+ 导航
+    forward_without_goal: true

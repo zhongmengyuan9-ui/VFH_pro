@@ -1,0 +1,30 @@
+[0.010s] Invoking command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_vfh_plus': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/q/Algorithm_research/VFH_pro_ws/build/mower_vfh_plus -- -j24 -l24
+[0.068s] [35m[1mConsolidate compiler generated dependencies of target vfh_plus_node[0m
+[0.117s] [ 50%] [32mBuilding CXX object CMakeFiles/vfh_plus_node.dir/src/vfh_plus_node.cpp.o[0m
+[8.944s] [100%] [32m[1mLinking CXX executable vfh_plus_node[0m
+[9.459s] [100%] Built target vfh_plus_node
+[9.470s] Invoked command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_vfh_plus' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/q/Algorithm_research/VFH_pro_ws/build/mower_vfh_plus -- -j24 -l24
+[9.471s] Invoking command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_vfh_plus': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/q/Algorithm_research/VFH_pro_ws/build/mower_vfh_plus
+[9.479s] -- Install configuration: ""
+[9.479s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/lib/mower_vfh_plus/vfh_plus_node
+[9.489s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/lib/mower_vfh_plus/vfh_plus_node" to ""
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/launch
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/launch/vfh_plus.launch.py
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/config
+[9.490s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/config/vfh_plus.yaml
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/ament_index/resource_index/package_run_dependencies/mower_vfh_plus
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/ament_index/resource_index/parent_prefix_path/mower_vfh_plus
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/environment/ament_prefix_path.sh
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/environment/ament_prefix_path.dsv
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/environment/path.sh
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/environment/path.dsv
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/local_setup.bash
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/local_setup.sh
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/local_setup.zsh
+[9.490s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/local_setup.dsv
+[9.491s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/package.dsv
+[9.491s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/ament_index/resource_index/packages/mower_vfh_plus
+[9.491s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/cmake/mower_vfh_plusConfig.cmake
+[9.491s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/cmake/mower_vfh_plusConfig-version.cmake
+[9.491s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_vfh_plus/share/mower_vfh_plus/package.xml
+[9.492s] Invoked command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_vfh_plus' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/q/Algorithm_research/VFH_pro_ws/build/mower_vfh_plus

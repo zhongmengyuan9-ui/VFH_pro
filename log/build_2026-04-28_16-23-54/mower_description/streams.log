@@ -1,0 +1,349 @@
+[0.010s] Invoking command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/q/Algorithm_research/VFH_pro_ws/src/mower_description -DCMAKE_INSTALL_PREFIX=/home/q/Algorithm_research/VFH_pro_ws/install/mower_description
+[0.169s] -- The C compiler identification is GNU 11.4.0
+[0.331s] -- The CXX compiler identification is GNU 11.4.0
+[0.339s] -- Detecting C compiler ABI info
+[0.517s] -- Detecting C compiler ABI info - done
+[0.528s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.528s] -- Detecting C compile features
+[0.529s] -- Detecting C compile features - done
+[0.534s] -- Detecting CXX compiler ABI info
+[0.754s] -- Detecting CXX compiler ABI info - done
+[0.767s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.768s] -- Detecting CXX compile features
+[0.768s] -- Detecting CXX compile features - done
+[0.772s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.932s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.035s] -- Found urdf: 2.6.1 (/opt/ros/humble/share/urdf/cmake)
+[1.098s] -- Found xacro: 2.1.1 (/opt/ros/humble/share/xacro/cmake)
+[1.101s] -- Found gazebo_ros: 3.9.0 (/opt/ros/humble/share/gazebo_ros/cmake)
+[1.140s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[1.145s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.155s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[1.173s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.189s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.243s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[1.246s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[1.278s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[1.347s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[1.352s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[1.368s] -- Found FastRTPS: /opt/ros/humble/include  
+[1.372s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[1.381s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[1.392s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.402s] -- Looking for pthread.h
+[1.558s] -- Looking for pthread.h - found
+[1.559s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[1.760s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[1.761s] -- Found Threads: TRUE  
+[1.825s] -- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") 
+[1.826s] -- Checking for module 'bullet>=2.82'
+[1.840s] --   Found bullet, version 3.05
+[1.984s] -- Found fcl: /usr/include (found suitable version "0.7.0", minimum required is "0.5.0") 
+[2.046s] -- Found assimp: /usr/include (found version "5.2.0") 
+[2.082s] -- Found DART: /usr/include (Required is at least version "6.6") found components: dart 
+[2.131s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found suitable version "1.74.0", minimum required is "1.40.0") found components: thread system filesystem program_options regex iostreams date_time 
+[2.151s] -- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.12.4") 
+[2.160s] -- Looking for ignition-math6 -- found version 6.15.1
+[2.173s] -- Searching for dependencies of ignition-math6
+[2.176s] -- Looking for OGRE...
+[2.176s] -- OGRE_PREFIX_WATCH changed.
+[2.182s] -- Checking for module 'OGRE'
+[2.198s] --   Found OGRE, version 1.9.0
+[2.238s] -- Found Ogre Ghadamon (1.9.0)
+[2.244s] -- Found OGRE: optimized;/usr/lib/x86_64-linux-gnu/libOgreMain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreMain.so
+[2.254s] -- Looking for OGRE_Paging...
+[2.261s] -- Found OGRE_Paging: optimized;/usr/lib/x86_64-linux-gnu/libOgrePaging.so;debug;/usr/lib/x86_64-linux-gnu/libOgrePaging.so
+[2.261s] -- Looking for OGRE_Terrain...
+[2.266s] -- Found OGRE_Terrain: optimized;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so
+[2.266s] -- Looking for OGRE_Property...
+[2.271s] -- Found OGRE_Property: optimized;/usr/lib/x86_64-linux-gnu/libOgreProperty.so;debug;/usr/lib/x86_64-linux-gnu/libOgreProperty.so
+[2.271s] -- Looking for OGRE_RTShaderSystem...
+[2.278s] -- Found OGRE_RTShaderSystem: optimized;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so;debug;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so
+[2.278s] -- Looking for OGRE_Volume...
+[2.283s] -- Found OGRE_Volume: optimized;/usr/lib/x86_64-linux-gnu/libOgreVolume.so;debug;/usr/lib/x86_64-linux-gnu/libOgreVolume.so
+[2.283s] -- Looking for OGRE_Overlay...
+[2.289s] -- Found OGRE_Overlay: optimized;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so;debug;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so
+[2.366s] -- Looking for ignition-math6 -- found version 6.15.1
+[2.372s] -- Looking for ignition-transport8 -- found version 8.2.1
+[2.373s] -- Searching for dependencies of ignition-transport8
+[2.392s] -- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found suitable version "3.12.4", minimum required is "3") 
+[2.408s] -- Config-file not installed for ZeroMQ -- checking for pkg-config
+[2.413s] -- Checking for module 'libzmq >= 4'
+[2.434s] --   Found libzmq , version 4.3.4
+[2.478s] -- Found ZeroMQ: TRUE (Required is at least version "4") 
+[2.487s] -- Checking for module 'uuid'
+[2.503s] --   Found uuid, version 2.37.2
+[2.548s] -- Found UUID: TRUE  
+[2.553s] -- Looking for ignition-msgs5 -- found version 5.8.1
+[2.554s] -- Searching for dependencies of ignition-msgs5
+[2.575s] -- Looking for ignition-math6 -- found version 6.15.1
+[2.582s] -- Checking for module 'tinyxml2'
+[2.596s] --   Found tinyxml2, version 9.0.0
+[2.643s] -- Looking for ignition-msgs5 -- found version 5.8.1
+[2.648s] -- Looking for ignition-common3 -- found version 3.14.0
+[2.649s] -- Searching for dependencies of ignition-common3
+[2.650s] -- Looking for dlfcn.h - found
+[2.652s] -- Looking for libdl - found
+[2.653s] -- Found DL: TRUE  
+[2.671s] -- Found tinyobjloader: /usr/lib/x86_64-linux-gnu/cmake/tinyobjloader/tinyobjloader-config.cmake (found version "2.0.0") 
+[2.673s] -- Searching for <ignition-common3> component [graphics]
+[2.677s] -- Looking for ignition-common3-graphics -- found version 3.14.0
+[2.678s] -- Searching for dependencies of ignition-common3-graphics
+[2.678s] -- Looking for ignition-math6 -- found version 6.15.1
+[2.684s] -- Looking for ignition-fuel_tools4 -- found version 4.4.0
+[2.685s] -- Searching for dependencies of ignition-fuel_tools4
+[2.780s] -- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found version "7.81.0")  
+[2.791s] -- Checking for module 'jsoncpp'
+[2.807s] --   Found jsoncpp, version 1.9.5
+[2.847s] -- Found JSONCPP: TRUE  
+[2.854s] -- Checking for module 'libzip'
+[2.871s] --   Found libzip, version 1.7.3
+[2.912s] -- Found ZIP: TRUE  
+[2.912s] -- Looking for ignition-common3 -- found version 3.14.0
+[2.913s] -- Looking for ignition-math6 -- found version 6.15.1
+[2.913s] -- Looking for ignition-msgs5 -- found version 5.8.1
+[2.921s] -- Gazebo version: 11.10
+[2.922s] -- Checking for module 'tbb'
+[2.939s] --   Found tbb, version 2021.5.0
+[2.981s] -- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[3.357s] -- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+[3.915s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[4.125s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[4.150s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[4.153s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[4.185s] -- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[4.185s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[4.185s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[4.185s] -- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+[4.209s] -- Found PythonExtra: .so  
+[4.418s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[4.470s] -- Added test 'flake8' to check Python code syntax and style conventions
+[4.471s] -- Added test 'lint_cmake' to check CMake code style
+[4.472s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[4.475s] -- Added test 'xmllint' to check XML markup files
+[4.481s] -- Configuring done
+[4.530s] -- Generating done
+[4.560s] -- Build files have been written to: /home/q/Algorithm_research/VFH_pro_ws/build/mower_description
+[4.575s] Invoked command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/q/Algorithm_research/VFH_pro_ws/src/mower_description -DCMAKE_INSTALL_PREFIX=/home/q/Algorithm_research/VFH_pro_ws/install/mower_description
+[4.577s] Invoking command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/q/Algorithm_research/VFH_pro_ws/build/mower_description -- -j24 -l24
+[4.626s] [  3%] [34m[1mGenerating C code for ROS interfaces[0m
+[4.640s] [  9%] [34m[1mGenerating Rust code for ROS interfaces[0m
+[4.640s] [  9%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[4.652s] [  9%] Built target ament_cmake_python_copy_mower_description
+[4.874s] [  9%] Built target mower_description__rs
+[4.913s] [  9%] Built target mower_description__cpp
+[4.914s] [ 12%] [32mBuilding C object CMakeFiles/mower_description__rosidl_generator_c.dir/rosidl_generator_c/mower_description/srv/detail/cutting_motor_control__functions.c.o[0m
+[4.927s] [ 15%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[4.927s] [ 18%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[4.928s] [ 21%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[4.971s] running egg_info
+[4.972s] creating mower_description.egg-info
+[4.972s] writing mower_description.egg-info/PKG-INFO
+[4.972s] writing dependency_links to mower_description.egg-info/dependency_links.txt
+[4.972s] writing top-level names to mower_description.egg-info/top_level.txt
+[4.973s] writing manifest file 'mower_description.egg-info/SOURCES.txt'
+[4.974s] reading manifest file 'mower_description.egg-info/SOURCES.txt'
+[4.975s] writing manifest file 'mower_description.egg-info/SOURCES.txt'
+[5.007s] [ 21%] Built target ament_cmake_python_build_mower_description_egg
+[5.044s] [ 25%] [32m[1mLinking C shared library libmower_description__rosidl_generator_c.so[0m
+[5.092s] [ 25%] Built target mower_description__rosidl_generator_c
+[5.106s] [ 31%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[5.106s] [ 31%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[5.106s] [ 34%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[5.210s] [ 37%] [32mBuilding CXX object CMakeFiles/mower_description__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/mower_description/srv/detail/cutting_motor_control__type_support.cpp.o[0m
+[5.213s] [ 40%] [32mBuilding CXX object CMakeFiles/mower_description__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/mower_description/srv/cutting_motor_control__type_support.cpp.o[0m
+[5.214s] [ 43%] [32mBuilding CXX object CMakeFiles/mower_description__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/mower_description/srv/detail/dds_fastrtps/cutting_motor_control__type_support.cpp.o[0m
+[5.352s] [ 46%] [32mBuilding CXX object CMakeFiles/mower_description__rosidl_typesupport_c.dir/rosidl_typesupport_c/mower_description/srv/cutting_motor_control__type_support.cpp.o[0m
+[5.374s] [ 50%] [32mBuilding C object CMakeFiles/mower_description__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/mower_description/srv/detail/cutting_motor_control__type_support.c.o[0m
+[5.421s] [ 53%] [32mBuilding CXX object CMakeFiles/mower_description__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/mower_description/srv/detail/cutting_motor_control__type_support_c.cpp.o[0m
+[5.449s] [ 56%] [32m[1mLinking CXX shared library libmower_description__rosidl_typesupport_c.so[0m
+[5.474s] [ 59%] [32m[1mLinking C shared library libmower_description__rosidl_typesupport_introspection_c.so[0m
+[5.502s] [ 59%] Built target mower_description__rosidl_typesupport_c
+[5.515s] [ 59%] Built target mower_description__rosidl_typesupport_introspection_c
+[5.591s] [ 62%] [32m[1mLinking CXX shared library libmower_description__rosidl_typesupport_cpp.so[0m
+[5.646s] [ 62%] Built target mower_description__rosidl_typesupport_cpp
+[5.673s] [ 65%] [32m[1mLinking CXX shared library libmower_description__rosidl_typesupport_fastrtps_cpp.so[0m
+[5.685s] [ 68%] [32m[1mLinking CXX shared library libmower_description__rosidl_typesupport_introspection_cpp.so[0m
+[5.749s] [ 68%] Built target mower_description__rosidl_typesupport_fastrtps_cpp
+[5.751s] [ 68%] Built target mower_description__rosidl_typesupport_introspection_cpp
+[5.764s] [ 71%] [32m[1mLinking CXX shared library libmower_description__rosidl_typesupport_fastrtps_c.so[0m
+[5.837s] [ 71%] Built target mower_description__rosidl_typesupport_fastrtps_c
+[5.866s] [ 71%] Built target mower_description
+[5.894s] [ 75%] [34m[1mGenerating Python code for ROS interfaces[0m
+[6.215s] [ 75%] Built target mower_description__py
+[6.243s] [ 78%] [32mBuilding C object CMakeFiles/mower_description__rosidl_generator_py.dir/rosidl_generator_py/mower_description/srv/_cutting_motor_control_s.c.o[0m
+[6.399s] [ 81%] [32m[1mLinking C shared library rosidl_generator_py/mower_description/libmower_description__rosidl_generator_py.so[0m
+[6.452s] [ 81%] Built target mower_description__rosidl_generator_py
+[6.476s] [ 84%] [32mBuilding C object CMakeFiles/mower_description__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/mower_description/_mower_description_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[6.476s] [ 87%] [32mBuilding C object CMakeFiles/mower_description__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/mower_description/_mower_description_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[6.478s] [ 90%] [32mBuilding C object CMakeFiles/mower_description__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/mower_description/_mower_description_s.ep.rosidl_typesupport_c.c.o[0m
+[6.688s] [ 93%] [32m[1mLinking C shared library rosidl_generator_py/mower_description/mower_description_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so[0m
+[6.693s] [ 96%] [32m[1mLinking C shared library rosidl_generator_py/mower_description/mower_description_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so[0m
+[6.696s] [100%] [32m[1mLinking C shared library rosidl_generator_py/mower_description/mower_description_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so[0m
+[6.742s] [100%] Built target mower_description__rosidl_typesupport_introspection_c__pyext
+[6.744s] [100%] Built target mower_description__rosidl_typesupport_c__pyext
+[6.747s] [100%] Built target mower_description__rosidl_typesupport_fastrtps_c__pyext
+[6.761s] Invoked command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/q/Algorithm_research/VFH_pro_ws/build/mower_description -- -j24 -l24
+[6.773s] Invoking command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/q/Algorithm_research/VFH_pro_ws/build/mower_description
+[6.785s] -- Install configuration: ""
+[6.785s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/ament_index/resource_index/rosidl_interfaces/mower_description
+[6.786s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description
+[6.786s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg
+[6.786s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg/rosidl_generator_c__visibility_control.h
+[6.786s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv
+[6.786s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/cutting_motor_control.h
+[6.787s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail
+[6.787s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__functions.c
+[6.787s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__struct.h
+[6.787s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__type_support.h
+[6.788s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__functions.h
+[6.788s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/environment/library_path.sh
+[6.789s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/environment/library_path.dsv
+[6.789s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_generator_c.so
+[6.790s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_generator_c.so" to ""
+[6.790s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description
+[6.791s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg
+[6.791s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[6.791s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv
+[6.791s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail
+[6.791s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__rosidl_typesupport_fastrtps_c.h
+[6.791s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_fastrtps_c.so
+[6.792s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_fastrtps_c.so" to ""
+[6.792s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description
+[6.793s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg
+[6.793s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg/rosidl_generator_cpp__visibility_control.hpp
+[6.793s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv
+[6.793s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail
+[6.793s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__struct.hpp
+[6.793s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__builder.hpp
+[6.794s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__traits.hpp
+[6.794s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__type_support.hpp
+[6.794s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/cutting_motor_control.hpp
+[6.795s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description
+[6.795s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg
+[6.795s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[6.795s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv
+[6.795s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail
+[6.795s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/dds_fastrtps
+[6.795s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__rosidl_typesupport_fastrtps_cpp.hpp
+[6.796s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_fastrtps_cpp.so
+[6.797s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_fastrtps_cpp.so" to ""
+[6.797s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description
+[6.797s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg
+[6.797s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[6.797s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv
+[6.798s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail
+[6.798s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__type_support.c
+[6.798s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__rosidl_typesupport_introspection_c.h
+[6.798s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_introspection_c.so
+[6.799s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_introspection_c.so" to ""
+[6.800s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_c.so
+[6.801s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_c.so" to ""
+[6.801s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description
+[6.801s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv
+[6.801s] -- Up-to-date: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail
+[6.801s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__type_support.cpp
+[6.802s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/include/mower_description/mower_description/srv/detail/cutting_motor_control__rosidl_typesupport_introspection_cpp.hpp
+[6.802s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_introspection_cpp.so
+[6.804s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_introspection_cpp.so" to ""
+[6.804s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_cpp.so
+[6.805s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_typesupport_cpp.so" to ""
+[6.805s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/environment/pythonpath.sh
+[6.805s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/environment/pythonpath.dsv
+[6.806s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description-0.0.0-py3.10.egg-info
+[6.806s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description-0.0.0-py3.10.egg-info/dependency_links.txt
+[6.806s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description-0.0.0-py3.10.egg-info/SOURCES.txt
+[6.807s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description-0.0.0-py3.10.egg-info/top_level.txt
+[6.807s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description-0.0.0-py3.10.egg-info/PKG-INFO
+[6.808s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description
+[6.808s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/libmower_description__rosidl_generator_py.so
+[6.808s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/mower_description_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[6.809s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/mower_description_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[6.809s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/__init__.py
+[6.810s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/mower_description_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[6.810s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/_mower_description_s.ep.rosidl_typesupport_fastrtps_c.c
+[6.810s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/_mower_description_s.ep.rosidl_typesupport_introspection_c.c
+[6.811s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/srv
+[6.811s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/srv/_cutting_motor_control_s.c
+[6.811s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/srv/__init__.py
+[6.811s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/srv/_cutting_motor_control.py
+[6.812s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/_mower_description_s.ep.rosidl_typesupport_c.c
+[6.857s] Listing '/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description'...
+[6.857s] Compiling '/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/__init__.py'...
+[6.857s] Listing '/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/srv'...
+[6.857s] Compiling '/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/srv/__init__.py'...
+[6.858s] Compiling '/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/srv/_cutting_motor_control.py'...
+[6.862s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/mower_description_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[6.864s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/mower_description_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so" to ""
+[6.864s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/mower_description_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[6.865s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/mower_description_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so" to ""
+[6.866s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/mower_description_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[6.867s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/local/lib/python3.10/dist-packages/mower_description/mower_description_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so" to ""
+[6.867s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_generator_py.so
+[6.868s] -- Set runtime path of "/home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/libmower_description__rosidl_generator_py.so" to ""
+[6.869s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/ament_index/resource_index/rust_packages/mower_description
+[6.869s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/rust
+[6.869s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/rust/Cargo.toml
+[6.870s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/rust/src
+[6.870s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/rust/src/srv.rs
+[6.870s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/rust/src/lib.rs
+[6.870s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/rust/src/srv
+[6.870s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/rust/src/srv/rmw.rs
+[6.871s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/rust/build.rs
+[6.871s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/srv/CuttingMotorControl.idl
+[6.872s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/srv/CuttingMotorControl.srv
+[6.872s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/srv/CuttingMotorControl_Request.msg
+[6.872s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/srv/CuttingMotorControl_Response.msg
+[6.873s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/mower_description/cutting_motor_controller.py
+[6.873s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/lib/mower_description/gear_marker_publisher.py
+[6.874s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/launch
+[6.874s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/launch/mower_gazebo.launch.py
+[6.874s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/urdf
+[6.874s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/urdf/mower.urdf
+[6.875s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/worlds
+[6.875s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/worlds/room_world.world
+[6.875s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/worlds/room_world_open.world
+[6.875s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/worlds/mower_world.world
+[6.876s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/config
+[6.876s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/config/rviz
+[6.876s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/config/rviz/mower_gazebo.rviz
+[6.876s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/ament_index/resource_index/package_run_dependencies/mower_description
+[6.877s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/ament_index/resource_index/parent_prefix_path/mower_description
+[6.878s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/environment/ament_prefix_path.sh
+[6.878s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/environment/ament_prefix_path.dsv
+[6.878s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/environment/path.sh
+[6.879s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/environment/path.dsv
+[6.879s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/local_setup.bash
+[6.879s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/local_setup.sh
+[6.880s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/local_setup.zsh
+[6.880s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/local_setup.dsv
+[6.880s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/package.dsv
+[6.881s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/ament_index/resource_index/packages/mower_description
+[6.882s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/export_mower_description__rosidl_generator_cExport.cmake
+[6.882s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/export_mower_description__rosidl_generator_cExport-noconfig.cmake
+[6.883s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/export_mower_description__rosidl_typesupport_fastrtps_cExport.cmake
+[6.883s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/export_mower_description__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[6.883s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/export_mower_description__rosidl_generator_cppExport.cmake
+[6.884s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/export_mower_description__rosidl_typesupport_fastrtps_cppExport.cmake
+[6.884s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/export_mower_description__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[6.885s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_description__rosidl_typesupport_introspection_cExport.cmake
+[6.886s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_description__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[6.886s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_description__rosidl_typesupport_cExport.cmake
+[6.887s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_description__rosidl_typesupport_cExport-noconfig.cmake
+[6.888s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_description__rosidl_typesupport_introspection_cppExport.cmake
+[6.888s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_description__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[6.889s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_description__rosidl_typesupport_cppExport.cmake
+[6.890s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_description__rosidl_typesupport_cppExport-noconfig.cmake
+[6.890s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/export_mower_description__rosidl_generator_pyExport.cmake
+[6.891s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/export_mower_description__rosidl_generator_pyExport-noconfig.cmake
+[6.891s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/rosidl_cmake-extras.cmake
+[6.892s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/ament_cmake_export_dependencies-extras.cmake
+[6.892s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/ament_cmake_export_include_directories-extras.cmake
+[6.892s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/ament_cmake_export_libraries-extras.cmake
+[6.893s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/ament_cmake_export_targets-extras.cmake
+[6.893s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[6.893s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[6.894s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_descriptionConfig.cmake
+[6.894s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/cmake/mower_descriptionConfig-version.cmake
+[6.895s] -- Installing: /home/q/Algorithm_research/VFH_pro_ws/install/mower_description/share/mower_description/package.xml
+[6.898s] Invoked command in '/home/q/Algorithm_research/VFH_pro_ws/build/mower_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/q/Algorithm_research/VFH_pro_ws/build/mower_description
