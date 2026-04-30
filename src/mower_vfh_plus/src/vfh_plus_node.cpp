@@ -562,9 +562,9 @@ private:
       final_align_angular_speed_);
 
     // 设置最小角速度，避免卡在死区
-    if (std::abs(wz) < 0.12) {
-      wz = yaw_error > 0.0 ? 0.12 : -0.12;
-    }
+    // if (std::abs(wz) < 0.12) {
+    //   wz = yaw_error > 0.0 ? 0.12 : -0.12;
+    // }
 
     cmd.angular.z = wz;
     cmd_pub_->publish(cmd);

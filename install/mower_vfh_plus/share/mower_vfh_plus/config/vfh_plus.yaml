@@ -59,5 +59,3 @@ vfh_plus_node:
     goal_yaw_tolerance_deg: 8.0
     final_align_angular_speed: 0.45
 
-    # 没有 RViz2 目标点时不运动；收到 2D Nav Goal 后才开始 VFH+ 导航
-    forward_without_goal: true
