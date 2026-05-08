@@ -25,6 +25,10 @@ vfh_plus_node:
     max_range: 5.0
     inflation_max_range: 2.5
 
+    # VFH+ 双阈值二值直方图
+    binary_hist_low_threshold: 0.15
+    binary_hist_high_threshold: 0.35
+
     # 目标点
     goal_tolerance: 0.25
     goal_slowdown_dist: 1.0

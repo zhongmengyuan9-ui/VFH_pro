@@ -14,6 +14,13 @@
 #include <string>
 #include <vector>
 
+#include <chrono>
+#include <ctime>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
+
+
 #include "geometry_msgs/msg/pose_stamped.hpp"
 #include "geometry_msgs/msg/quaternion.hpp"
 #include "geometry_msgs/msg/twist.hpp"
@@ -57,6 +64,8 @@ public:
     min_range_ = declare_parameter<double>("min_range", 0.20);          // 最小有效距离(米)
     max_range_ = declare_parameter<double>("max_range", 5.0);           // 最大有效距离(米)
     inflation_max_range_ = declare_parameter<double>("inflation_max_range", 2.5);  // 膨胀距离的最大范围(米)
+    binary_hist_low_threshold_ = declare_parameter<double>("binary_hist_low_threshold", 0.15);  // 二值直方图低阈值
+    binary_hist_high_threshold_ = declare_parameter<double>("binary_hist_high_threshold", 0.35);  // 二值直方图高阈值
 
     // 目标点参数
     goal_tolerance_ = declare_parameter<double>("goal_tolerance", 0.25);      // 目标点容差(米)
@@ -88,7 +97,7 @@ public:
     recovery_escape_time_ = declare_parameter<double>("recovery_escape_time", 1.2);  // 恢复持续时间(秒)
 
     // 目标点对齐参数
-    align_to_goal_yaw_ = declare_parameter<bool>("align_to_goal_yaw", true);  // 是否对齐目标点朝向
+    align_to_goal_yaw_ = declare_parameter<bool>("align_to_goal_yaw", false);  // 是否对齐目标点朝向
     goal_yaw_tolerance_deg_ = declare_parameter<double>("goal_yaw_tolerance_deg", 8.0);  // 目标朝向容差(度)
     final_align_angular_speed_ = declare_parameter<double>("final_align_angular_speed", 0.45);  // 最终对齐角速度(弧度/秒)
 
@@ -97,18 +106,31 @@ public:
     view_angle_ = deg2rad(view_angle_deg_);            // 视野角度(弧度)
     turn_in_place_angle_ = deg2rad(turn_in_place_angle_deg_);  // 原地转向角度阈值(弧度)
 
+    binary_hist_low_threshold_ = clamp(binary_hist_low_threshold_, 0.0, 1.0);
+    binary_hist_high_threshold_ = clamp(binary_hist_high_threshold_, 0.0, 1.0);
+    if (binary_hist_low_threshold_ > binary_hist_high_threshold_) {
+      std::swap(binary_hist_low_threshold_, binary_hist_high_threshold_);
+      RCLCPP_WARN(
+        get_logger(),
+        "binary_hist_low_threshold is greater than binary_hist_high_threshold. Values swapped.");
+    }
+
     // 计算扇形区域数量，确保至少有5个扇形
-    num_sectors_ = std::max(5, static_cast<int>(std::round((2.0 * view_angle_) / sector_angle_)));
+    num_sectors_ = std::max(5, static_cast<int>(std::round((2.0 * view_angle_) / sector_angle_))+1);
+    if (num_sectors_ % 2 == 0) {
+      num_sectors_ += 1;
+    }
     // 重新计算扇形角度以确保均匀分布
-    sector_angle_ = (2.0 * view_angle_) / static_cast<double>(num_sectors_);
+    sector_angle_ = (2.0 * view_angle_) / static_cast<double>(num_sectors_ - 1);
 
     // 初始化扇形中心角度和距离数组
     sector_centers_.resize(num_sectors_);
     latest_sector_dist_.resize(num_sectors_, std::numeric_limits<double>::infinity());
+    previous_blocked_sectors_.resize(num_sectors_, false);
 
     // 计算每个扇形的中心角度
     for (int i = 0; i < num_sectors_; ++i) {
-      sector_centers_[i] = -view_angle_ + 0.5 * sector_angle_ + static_cast<double>(i) * sector_angle_;
+      sector_centers_[i] = -view_angle_ + static_cast<double>(i) * sector_angle_;
     }
 
     // 创建速度命令发布器
@@ -137,6 +159,9 @@ public:
       std::chrono::duration<double>(1.0 / control_rate_hz_),
       std::bind(&VfhPlusNode::controlLoop, this));
 
+    // 初始化日志文件
+    initLog();
+    
     RCLCPP_INFO(get_logger(), "Optimized VFH+ node started.");
     RCLCPP_INFO(get_logger(), "Waiting for RViz2 2D Nav Goal on topic: %s", goal_topic_.c_str());
   }
@@ -201,6 +226,11 @@ private:
     current_x_ = msg->pose.pose.position.x;      // 当前x坐标
     current_y_ = msg->pose.pose.position.y;      // 当前y坐标
     current_yaw_ = yawFromQuaternion(msg->pose.pose.orientation);  // 当前偏航角
+
+    // 记录实际速度（可选，用于日志记录）
+    actual_linear_ = msg->twist.twist.linear.x;
+    actual_angular_ = msg->twist.twist.angular.z;
+
     has_odom_ = true;                            // 标记已收到里程计数据
   }
 
@@ -335,47 +365,62 @@ private:
   }
 
   /**
-   * @brief 计算被阻塞的扇形区域
-   * @return 布尔向量，标记每个扇形是否被阻塞
+   * @brief 计算连续极坐标障碍物密度直方图
+   * @return 每个扇形的障碍物密度，范围[0, 1]
    */
-  std::vector<bool> computeBlockedSectors() const
+  std::vector<double> computePolarHistogram() const
   {
-    std::vector<bool> blocked(num_sectors_, false);  // 初始化所有扇形为未阻塞
-    const double inflate_radius = robot_radius_ + safety_margin_;  // 膨胀半径
+    std::vector<double> polar_histogram(num_sectors_, 0.0);
+    const double inflate_radius = robot_radius_ + safety_margin_;
+    const double density_range = std::max(0.001, inflation_max_range_ - min_range_);
 
-    // 遍历所有扇形区域
     for (int i = 0; i < num_sectors_; ++i) {
-      const double dist = latest_sector_dist_[i];  // 当前扇形最小距离
+      const double dist = latest_sector_dist_[i];
 
-      if (!std::isfinite(dist)) {
-        continue;  // 跳过无效距离
+      if (!std::isfinite(dist) || dist > inflation_max_range_) {
+        continue;
       }
 
-      if (dist > inflation_max_range_) {
-        continue;  // 距离过远，不进行膨胀
-      }
-
-      // 如果距离小于停止距离，直接标记为阻塞
-      if (dist <= stop_distance_) {
-        blocked[i] = true;
-      }
-
-      // 计算障碍物的角度扩散范围
       const double spread = std::asin(
         clamp(inflate_radius / std::max(0.05, dist), 0.0, 0.999));
-
-      // 计算需要膨胀的扇形数量
       const int spread_bins = static_cast<int>(std::ceil(spread / sector_angle_));
-
-      // 确定膨胀范围
       const int left = std::max(0, i - spread_bins);
       const int right = std::min(num_sectors_ - 1, i + spread_bins);
 
-      // 标记膨胀范围内的所有扇形为阻塞
+      double density = 1.0;
+      if (dist > stop_distance_) {
+        const double closeness = clamp((inflation_max_range_ - dist) / density_range, 0.0, 1.0);
+        density = closeness * closeness;
+      }
+
       for (int j = left; j <= right; ++j) {
-        blocked[j] = true;
+        polar_histogram[j] = std::min(1.0, polar_histogram[j] + density);
       }
     }
+
+    return polar_histogram;
+  }
+
+  /**
+   * @brief 计算被阻塞的扇形区域
+   * @return 布尔向量，标记每个扇形是否被阻塞
+   */
+  std::vector<bool> computeBlockedSectors()
+  {
+    const auto polar_histogram = computePolarHistogram();
+    std::vector<bool> blocked(num_sectors_, false);
+
+    for (int i = 0; i < num_sectors_; ++i) {
+      if (polar_histogram[i] >= binary_hist_high_threshold_) {
+        blocked[i] = true;
+      } else if (polar_histogram[i] <= binary_hist_low_threshold_) {
+        blocked[i] = false;
+      } else {
+        blocked[i] = previous_blocked_sectors_[i];
+      }
+    }
+
+    previous_blocked_sectors_ = blocked;
 
     return blocked;
   }
@@ -572,6 +617,123 @@ private:
     return false;  // 对齐尚未完成
   }
 
+    // 获取当前时间字符串，用于日志文件命名
+  std::string getCurrentTimeForFileName() const
+  {
+    auto now_time = std::chrono::system_clock::now();
+    std::time_t now_c = std::chrono::system_clock::to_time_t(now_time);
+
+    std::tm tm_time{};
+    localtime_r(&now_c, &tm_time);
+
+    std::ostringstream oss;
+    oss << std::put_time(&tm_time, "%Y%m%d_%H%M%S");
+    return oss.str();
+  }
+
+  // 获取当前时间字符串，用于CSV日志记录
+  std::string getCurrentTimeForCsv() const
+  {
+    auto now_time = std::chrono::system_clock::now();
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+      now_time.time_since_epoch()) % 1000;
+
+    std::time_t now_c = std::chrono::system_clock::to_time_t(now_time);
+
+    std::tm tm_time{};
+    localtime_r(&now_c, &tm_time);
+
+    std::ostringstream oss;
+    oss << "'"
+        << std::put_time(&tm_time, "%Y-%m-%d %H:%M:%S")
+        << "."
+        << std::setw(3)
+        << std::setfill('0')
+        << ms.count();
+
+    return oss.str();
+  }
+
+  // 初始化日志文件
+  void initLog()
+  {
+    const std::string file_name = "/home/q/CSV文件/motion_control_log_" + getCurrentTimeForFileName() + ".csv";
+
+    log_file_.open(file_name, std::ios::out);
+
+    if (!log_file_.is_open()) {
+      RCLCPP_ERROR(get_logger(), "Failed to open log file: %s", file_name.c_str());
+      return;
+    }
+
+    RCLCPP_INFO(get_logger(), "Motion log file: %s", file_name.c_str());
+
+    log_file_ << "control_version,v1.0.0\n";
+    log_file_ << "config,vfh_plus_log\n";
+
+    log_file_
+      << "time,"
+      << "cmd_linear,"
+      << "cmd_angular,"
+      << "actual_linear,"
+      << "actual_angular,"
+      << "pos_x,"
+      << "pos_y,"
+      << "yaw,"
+      << "progress_pct,"
+      << "segment_index,"
+      << "segment_total,"
+      << "lookahead_x,"
+      << "lookahead_y,"
+      << "ref_x,"
+      << "ref_y,"
+      << "ref_yaw,"
+      << "closest_x,"
+      << "closest_y,"
+      << "cross_track_error,"
+      << "heading_error,"
+      << "remaining_distance_m\n";
+  }
+
+  // 写入日志记录
+  void writeLog(
+    const geometry_msgs::msg::Twist & cmd,
+    double goal_dist,
+    double goal_heading_robot)
+  {
+    if (!log_file_.is_open()) {
+      return;
+    }
+
+    log_file_
+      << getCurrentTimeForCsv() << ","
+      << std::fixed << std::setprecision(6)
+      << cmd.linear.x << ","
+      << cmd.angular.z << ","
+      << actual_linear_ << ","
+      << actual_angular_ << ","
+      << current_x_ << ","
+      << current_y_ << ","
+      << current_yaw_ << ","
+      << 0.0 << ","              // progress_pct
+      << 0 << ","                // segment_index
+      << 0 << ","                // segment_total
+      << goal_x_ << ","          // lookahead_x
+      << goal_y_ << ","          // lookahead_y
+      << goal_x_ << ","          // ref_x
+      << goal_y_ << ","          // ref_y
+      << goal_yaw_ << ","        // ref_yaw
+      << current_x_ << ","       // closest_x
+      << current_y_ << ","       // closest_y
+      << 0.0 << ","              // cross_track_error
+      << goal_heading_robot << ","
+      << goal_dist
+      << "\n";
+
+    log_file_.flush();
+  }
+
+
   /**
    * @brief 发布停止命令
    */
@@ -662,13 +824,21 @@ private:
       return;
     }
 
-    last_selected_heading_ = selected_heading;  // 记录选择的航向
+    //last_selected_heading_ = selected_heading;  // 记录选择的航向
 
     geometry_msgs::msg::Twist cmd;
 
+    double heading_cmd = selected_heading;
+
+    if (std::abs(heading_cmd) < deg2rad(3.0)) {
+      heading_cmd = 0.0;
+    }
+
+    last_selected_heading_ = heading_cmd;    // 记录选择的航向
+
     // 计算角速度（比例控制）
     cmd.angular.z = clamp(
-      heading_kp_ * selected_heading,
+      heading_kp_ * heading_cmd,
       -max_angular_speed_,
       max_angular_speed_);
 
@@ -701,6 +871,8 @@ private:
     cmd.linear.x = clamp(linear, 0.0, max_linear_speed_);  // 限制线速度范围
 
     cmd_pub_->publish(cmd);  // 发布控制命令
+
+    writeLog(cmd, goal_dist, goal_heading_robot);  // 写入日志记录
   }
 
   /**
@@ -739,6 +911,8 @@ private:
   double min_range_;            // 最小有效距离(米)
   double max_range_;            // 最大有效距离(米)
   double inflation_max_range_;  // 膨胀距离的最大范围(米)
+  double binary_hist_low_threshold_;   // 二值直方图低阈值
+  double binary_hist_high_threshold_;  // 二值直方图高阈值
 
   // 目标点参数
   double goal_tolerance_;       // 目标点容差(米)
@@ -801,9 +975,16 @@ private:
   // 算法状态
   double last_selected_heading_{0.0};  // 上次选择的航向角度
 
+  std::ofstream log_file_;  // 日志文件流
+
+  double actual_linear_{0.0};  // 实际线速度(米/秒)
+  double actual_angular_{0.0}; // 实际角速度(弧度/秒)
+
+
   // 扇形区域数据
   std::vector<double> sector_centers_;    // 扇形中心角度数组
   std::vector<double> latest_sector_dist_; // 扇形最小距离数组
+  std::vector<bool> previous_blocked_sectors_; // 上一周期二值化阻塞状态
 
   // ROS2组件
   rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr cmd_pub_;    // 速度命令发布器
